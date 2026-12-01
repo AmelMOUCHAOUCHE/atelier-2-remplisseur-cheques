@@ -28,3 +28,4 @@ class TestEnLettres:
     ])
     def test_dizaines_rondes(self, nombre, attendu):
         assert en_lettres(nombre) == attendu
+        
