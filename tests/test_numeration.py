@@ -21,3 +21,10 @@ class TestEnLettres:
     ])
     def test_dix_sept_a_dix_neuf(self, nombre, attendu):
         assert en_lettres(nombre) == attendu
+
+    @pytest.mark.parametrize("nombre, attendu", [
+        (20, "vingt"), (30, "trente"), (40, "quarante"), (50, "cinquante"),
+        (60, "soixante"), (70, "septante"), (80, "huitante"), (90, "nonante"),
+    ])
+    def test_dizaines_rondes(self, nombre, attendu):
+        assert en_lettres(nombre) == attendu
