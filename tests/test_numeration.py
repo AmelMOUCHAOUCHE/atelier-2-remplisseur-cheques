@@ -1,19 +1,23 @@
 """Tests unitaires du module numeration (développé en TDD)."""
 import pytest
+
 from numeration import en_lettres
+
+
 class TestEnLettres:
- """Tests de en_lettres (1 fonction testée = 1 classe de test)."""
- @pytest.mark.parametrize("nombre, attendu", [
-  (0, "zéro"), (1, "un"), (2, "deux"), (3, "trois"), (4, "quatre"),
-  (5, "cinq"), (6, "six"), (7, "sept"), (8, "huit"), (9, "neuf"),
-  (10, "dix"), (11, "onze"), (12, "douze"), (13, "treize"),
-  (14, "quatorze"), (15, "quinze"), (16, "seize"),
+    """Tests de en_lettres (1 fonction testée = 1 classe de test)."""
+
+    @pytest.mark.parametrize("nombre, attendu", [
+        (0, "zéro"), (1, "un"), (2, "deux"), (3, "trois"), (4, "quatre"),
+        (5, "cinq"), (6, "six"), (7, "sept"), (8, "huit"), (9, "neuf"),
+        (10, "dix"), (11, "onze"), (12, "douze"), (13, "treize"),
+        (14, "quatorze"), (15, "quinze"), (16, "seize"),
     ])
- def test_de_zero_a_seize(self, nombre, attendu):
-   assert en_lettres(nombre) == attendu
-   
-   @pytest.mark.parametrize("nombre, attendu", [
-     (17, "dix-sept"), (18, "dix-huit"), (19, "dix-neuf"),
-     ])
-   def test_dix_sept_a_dix_neuf(self, nombre, attendu):
+    def test_de_zero_a_seize(self, nombre, attendu):
+        assert en_lettres(nombre) == attendu
+
+    @pytest.mark.parametrize("nombre, attendu", [
+        (17, "dix-sept"), (18, "dix-huit"), (19, "dix-neuf"),
+    ])
+    def test_dix_sept_a_dix_neuf(self, nombre, attendu):
         assert en_lettres(nombre) == attendu
