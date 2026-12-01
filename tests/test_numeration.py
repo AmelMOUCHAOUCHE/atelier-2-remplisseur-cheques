@@ -29,11 +29,18 @@ class TestEnLettres:
     def test_dizaines_rondes(self, nombre, attendu):
         assert en_lettres(nombre) == attendu
 
-        
     @pytest.mark.parametrize("nombre, attendu", [
         (22, "vingt-deux"), (35, "trente-cinq"), (47, "quarante-sept"),
         (58, "cinquante-huit"), (63, "soixante-trois"), (76, "septante-six"),
         (84, "huitante-quatre"), (99, "nonante-neuf"),
     ])
     def test_dizaines_composees(self, nombre, attendu):
+        assert en_lettres(nombre) == attendu
+
+    @pytest.mark.parametrize("nombre, attendu", [
+        (21, "vingt-et-un"), (31, "trente-et-un"), (41, "quarante-et-un"),
+        (51, "cinquante-et-un"), (61, "soixante-et-un"), (71, "septante-et-un"),
+        (81, "huitante-et-un"), (91, "nonante-et-un"),
+    ])
+    def test_et_un(self, nombre, attendu):
         assert en_lettres(nombre) == attendu
