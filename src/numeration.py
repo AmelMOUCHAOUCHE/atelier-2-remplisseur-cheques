@@ -4,10 +4,9 @@ UNITES = (
     "zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit",
     "neuf", "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize",
 )
-
 DIZAINES = {
-    20: "vingt", 30: "trente", 40: "quarante", 50: "cinquante",
-    60: "soixante", 70: "septante", 80: "huitante", 90: "nonante",
+    2: "vingt", 3: "trente", 4: "quarante", 5: "cinquante",
+    6: "soixante", 7: "septante", 8: "huitante", 9: "nonante",
 }
 
 
@@ -15,6 +14,6 @@ def en_lettres(nombre: int) -> str:
     """Retourne l'écriture en toutes lettres de `nombre`."""
     if nombre <= 16:
         return UNITES[nombre]
-    if nombre in DIZAINES:
-        return DIZAINES[nombre]
-    return "dix-" + UNITES[nombre - 10]
+    if nombre < 20:
+        return "dix-" + UNITES[nombre - 10]
+    return DIZAINES[nombre // 10]
