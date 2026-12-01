@@ -17,4 +17,7 @@ def en_lettres(nombre: int) -> str:
     dizaine, unite = divmod(nombre, 10)
     if unite == 0:
         return DIZAINES[dizaine]
+    if unite == 1:
+        return f"{DIZAINES[dizaine]}-et-un"
+    
     return f"{DIZAINES[dizaine]}-{UNITES[unite]}"
