@@ -28,4 +28,12 @@ class TestEnLettres:
     ])
     def test_dizaines_rondes(self, nombre, attendu):
         assert en_lettres(nombre) == attendu
+
         
+    @pytest.mark.parametrize("nombre, attendu", [
+        (22, "vingt-deux"), (35, "trente-cinq"), (47, "quarante-sept"),
+        (58, "cinquante-huit"), (63, "soixante-trois"), (76, "septante-six"),
+        (84, "huitante-quatre"), (99, "nonante-neuf"),
+    ])
+    def test_dizaines_composees(self, nombre, attendu):
+        assert en_lettres(nombre) == attendu
