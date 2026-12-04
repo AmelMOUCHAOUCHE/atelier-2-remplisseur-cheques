@@ -12,6 +12,11 @@ DIZAINES = {
 
 def en_lettres(nombre: int) -> str:
     """Retourne l'écriture en toutes lettres de `nombre`."""
+    if nombre >= 1000:
+        reste = nombre - 1000
+        if reste == 0:
+            return "mille"
+        return f"mille {_moins_de_mille(reste)}"
     return _moins_de_mille(nombre)
 
 
