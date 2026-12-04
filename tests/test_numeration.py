@@ -52,3 +52,12 @@ class TestEnLettres:
     ])
     def test_cent_a_cent_nonante_neuf(self, nombre, attendu):
         assert en_lettres(nombre) == attendu
+
+
+    
+    @pytest.mark.parametrize("nombre, attendu", [
+        (201, "deux cent un"), (321, "trois cent vingt-et-un"),
+        (550, "cinq cent cinquante"), (999, "neuf cent nonante-neuf"),
+    ])
+    def test_autres_centaines(self, nombre, attendu):
+        assert en_lettres(nombre) == attendu
