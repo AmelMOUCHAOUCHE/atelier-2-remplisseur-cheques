@@ -45,7 +45,6 @@ class TestEnLettres:
     def test_et_un(self, nombre, attendu):
         assert en_lettres(nombre) == attendu
 
-    
     @pytest.mark.parametrize("nombre, attendu", [
         (100, "cent"), (101, "cent un"), (110, "cent dix"), (117, "cent dix-sept"),
         (121, "cent vingt-et-un"), (199, "cent nonante-neuf"),
@@ -53,8 +52,6 @@ class TestEnLettres:
     def test_cent_a_cent_nonante_neuf(self, nombre, attendu):
         assert en_lettres(nombre) == attendu
 
-
-    
     @pytest.mark.parametrize("nombre, attendu", [
         (201, "deux cent un"), (321, "trois cent vingt-et-un"),
         (550, "cinq cent cinquante"), (999, "neuf cent nonante-neuf"),
@@ -64,9 +61,7 @@ class TestEnLettres:
 
     
     @pytest.mark.parametrize("nombre, attendu", [
-        (201, "deux cent un"), (321, "trois cent vingt-et-un"),
-        (550, "cinq cent cinquante"), (999, "neuf cent nonante-neuf"),
+        (200, "deux cents"), (300, "trois cents"), (900, "neuf cents"),
     ])
-    def test_autres_centaines(self, nombre, attendu):
+    def test_centaines_pile_au_pluriel(self, nombre, attendu):
         assert en_lettres(nombre) == attendu
-        
