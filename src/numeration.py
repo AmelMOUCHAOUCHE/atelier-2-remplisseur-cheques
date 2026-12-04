@@ -12,10 +12,14 @@ DIZAINES = {
 
 def en_lettres(nombre: int) -> str:
     """Retourne l'écriture en toutes lettres de `nombre`."""
-    if nombre < 100:
-        return _moins_de_cent(nombre)
-    
+    return _moins_de_mille(nombre)
+
+
+def _moins_de_mille(nombre: int) -> str:
+    """Épelle un nombre de 0 à 999."""
     centaines, reste = divmod(nombre, 100)
+    if centaines == 0:
+        return _moins_de_cent(reste)
     cent = "cent" if centaines == 1 else f"{UNITES[centaines]} cent"
     if reste == 0:
         return cent
