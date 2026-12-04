@@ -14,10 +14,12 @@ def en_lettres(nombre: int) -> str:
     """Retourne l'écriture en toutes lettres de `nombre`."""
     if nombre < 100:
         return _moins_de_cent(nombre)
-    reste = nombre - 100
+    
+    centaines, reste = divmod(nombre, 100)
+    cent = "cent" if centaines == 1 else f"{UNITES[centaines]} cent"
     if reste == 0:
-        return "cent"
-    return f"cent {_moins_de_cent(reste)}"
+        return cent
+    return f"{cent} {_moins_de_cent(reste)}"
 
 
 def _moins_de_cent(nombre: int) -> str:
@@ -29,3 +31,5 @@ def _moins_de_cent(nombre: int) -> str:
         return DIZAINES[dizaine]
     liaison = "-et-" if unite == 1 else "-"
     return f"{DIZAINES[dizaine]}{liaison}{UNITES[unite]}"
+
+
