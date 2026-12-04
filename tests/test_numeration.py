@@ -65,3 +65,11 @@ class TestEnLettres:
     ])
     def test_centaines_pile_au_pluriel(self, nombre, attendu):
         assert en_lettres(nombre) == attendu
+
+    
+    @pytest.mark.parametrize("nombre, attendu", [
+        (1000, "mille"), (1001, "mille un"), (1100, "mille cent"),
+        (1200, "mille deux cents"), (1999, "mille neuf cent nonante-neuf"),
+    ])
+    def test_mille_a_mille_neuf_cent_nonante_neuf(self, nombre, attendu):
+        assert en_lettres(nombre) == attendu
