@@ -20,10 +20,16 @@ def _moins_de_mille(nombre: int) -> str:
     centaines, reste = divmod(nombre, 100)
     if centaines == 0:
         return _moins_de_cent(reste)
-    cent = "cent" if centaines == 1 else f"{UNITES[centaines]} cent"
+    cent = _cent(centaines, pluriel=reste == 0)
     if reste == 0:
-                return f"{cent}s" if centaines > 1 else cent
+        return cent
     return f"{cent} {_moins_de_cent(reste)}"
+
+def _cent(centaines: int, pluriel: bool) -> str:
+    """« cent », « deux cent(s) »… : cent ne prend un s que s'il est multiplié et pluriel."""
+    if centaines == 1:
+        return "cent"
+    return f"{UNITES[centaines]} cent" + ("s" if pluriel else "")
 
 
 def _moins_de_cent(nombre: int) -> str:
