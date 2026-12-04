@@ -22,7 +22,7 @@ def _moins_de_mille(nombre: int) -> str:
         return _moins_de_cent(reste)
     cent = "cent" if centaines == 1 else f"{UNITES[centaines]} cent"
     if reste == 0:
-        return cent
+                return f"{cent}s" if centaines > 1 else cent
     return f"{cent} {_moins_de_cent(reste)}"
 
 
