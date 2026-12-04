@@ -12,6 +12,11 @@ DIZAINES = {
 
 def en_lettres(nombre: int) -> str:
     """Retourne l'écriture en toutes lettres de `nombre`."""
+    if nombre >= 100:
+        reste = nombre - 100
+        if reste == 0:
+            return "cent"
+        return "cent " + en_lettres(reste)
     if nombre <= 16:
         return UNITES[nombre]
     dizaine, unite = divmod(nombre, 10)
