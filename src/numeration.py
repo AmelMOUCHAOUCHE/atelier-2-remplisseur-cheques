@@ -9,9 +9,13 @@ DIZAINES = {
     6: "soixante", 7: "septante", 8: "huitante", 9: "nonante",
 }
 
+MAXIMUM = 999_999
+
 
 def en_lettres(nombre: int) -> str:
-    """Retourne l'écriture en toutes lettres de `nombre`."""
+    """Retourne l'écriture en toutes lettres de `nombre` (de 0 à MAXIMUM)."""
+    if nombre < 0 or nombre > 999999:
+        raise ValueError(f"Nombre hors limites : {nombre}")
     milliers, reste = divmod(nombre, 1000)
     if milliers == 0:
         return _moins_de_mille(reste)
