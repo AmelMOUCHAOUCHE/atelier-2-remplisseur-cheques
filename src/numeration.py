@@ -16,19 +16,23 @@ def en_lettres(nombre: int) -> str:
     if milliers == 0:
         return _moins_de_mille(reste)
     mille = "mille" if milliers == 1 else f"{UNITES[milliers]} mille"
-    if reste == 0:
-        return mille
-    return f"{mille} {_moins_de_mille(reste)}"
+    return _suivi_de(mille, reste)
+
 
 def _moins_de_mille(nombre: int) -> str:
     """Épelle un nombre de 0 à 999."""
     centaines, reste = divmod(nombre, 100)
     if centaines == 0:
         return _moins_de_cent(reste)
-    cent = _cent(centaines, pluriel=reste == 0)
+    return _suivi_de(_cent(centaines, pluriel=reste == 0), reste)
+
+
+def _suivi_de(tete: str, reste: int) -> str:
+    """Ajoute à `tete` l'écriture de `reste` (de 0 à 999), sauf si le reste est nul."""
     if reste == 0:
-        return cent
-    return f"{cent} {_moins_de_cent(reste)}"
+        return tete
+    return f"{tete} {_moins_de_mille(reste)}"
+
 
 def _cent(centaines: int, pluriel: bool) -> str:
     """« cent », « deux cent(s) »… : cent ne prend un s que s'il est multiplié et pluriel."""
@@ -46,5 +50,3 @@ def _moins_de_cent(nombre: int) -> str:
         return DIZAINES[dizaine]
     liaison = "-et-" if unite == 1 else "-"
     return f"{DIZAINES[dizaine]}{liaison}{UNITES[unite]}"
-
-
