@@ -99,3 +99,9 @@ class TestEnLettres:
     ])
     def test_cent_invariable_devant_mille(self, nombre, attendu):
         assert en_lettres(nombre) == attendu
+
+    
+    @pytest.mark.parametrize("nombre", [-1, 1_000_000])
+    def test_hors_limites(self, nombre):
+        with pytest.raises(ValueError, match="hors limites"):
+            en_lettres(nombre)
