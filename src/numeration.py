@@ -12,6 +12,7 @@ DIZAINES = {
     1: "dix", 2: "vingt", 3: "trente", 4: "quarante", 5: "cinquante",
     6: "soixante", 7: "septante", 8: "huitante", 9: "nonante",
 }
+QUATRE_VINGT = "quatre-vingt"
 MAXIMUM = 999_999
 
 
@@ -31,7 +32,7 @@ class _Epeleur:
         if not septante:
             self._racines[7] = ("soixante", 60)
         if not huitante:
-            self._racines[8] = ("quatre-vingt", 80)
+            self._racines[8] = (QUATRE_VINGT, 80)
 
     def epeler(self, nombre: int) -> str:
         milliers, reste = divmod(nombre, 1000)
@@ -62,22 +63,25 @@ class _Epeleur:
             return tete
         return f"{tete} {self._moins_de_mille(reste, accorde)}"
 
-    def _moins_de_cent(self, nombre: int, accorde: bool = True) -> str:
+    def _moins_de_cent(self, nombre: int, accorde: bool) -> str:
         """Épelle un nombre de 0 à 99 : racine de la dizaine + reste (« soixante-et-onze »)."""
         if nombre <= 16:
             return UNITES[nombre]
         racine, valeur = self._racines[nombre // 10]
         reste = nombre - valeur
         if reste == 0:
-            if racine == "quatre-vingt" and accorde:
-                return "quatre-vingts"
-            return racine
-        liaison = "-et-" if reste in (1, 11) and racine != "quatre-vingt" else "-"
-        return f"{racine}{liaison}{self._moins_de_cent(reste)}"
+            return _accorde(racine, pluriel=accorde and racine == QUATRE_VINGT)
+        liaison = "-et-" if reste in (1, 11) and racine != QUATRE_VINGT else "-"
+        return f"{racine}{liaison}{self._moins_de_cent(reste, accorde)}"
 
 
 def _cent(centaines: int, pluriel: bool) -> str:
     """« cent », « deux cent(s) »… : cent ne prend un s que s'il est multiplié et pluriel."""
     if centaines == 1:
         return "cent"
-    return f"{UNITES[centaines]} cent" + ("s" if pluriel else "")
+    return _accorde(f"{UNITES[centaines]} cent", pluriel)
+
+
+def _accorde(mot: str, pluriel: bool) -> str:
+    """Ajoute le s du pluriel (« deux cents », « quatre-vingts »)."""
+    return f"{mot}s" if pluriel else mot
