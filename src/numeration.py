@@ -16,23 +16,26 @@ QUATRE_VINGT = "quatre-vingt"
 MAXIMUM = 999_999
 
 
-def en_lettres(nombre: int, *, septante: bool = True, huitante: bool = True) -> str:
+def en_lettres(
+    nombre: int, *, septante: bool = True, huitante: bool = True, nonante: bool = True) -> str:
     """Retourne l'écriture en toutes lettres de `nombre` (de 0 à MAXIMUM)."""
     if not 0 <= nombre <= MAXIMUM:
         raise ValueError(f"Nombre hors limites (0 à {MAXIMUM}) : {nombre}")
-    return _Epeleur(septante=septante, huitante=huitante).epeler(nombre)
+    return _Epeleur(septante=septante, huitante=huitante, nonante=nonante).epeler(nombre)
 
 
 class _Epeleur:
     """Épelle un nombre selon les options de formulation choisies."""
 
-    def __init__(self, septante: bool, huitante: bool):
+    def __init__(self, septante: bool, huitante: bool, nonante: bool):
         # dizaine -> (mot racine, valeur de la racine)
         self._racines = {dizaine: (mot, dizaine * 10) for dizaine, mot in DIZAINES.items()}
         if not septante:
             self._racines[7] = ("soixante", 60)
         if not huitante:
             self._racines[8] = (QUATRE_VINGT, 80)
+        if not nonante:
+            self._racines[9] = (QUATRE_VINGT, 80)
 
     def epeler(self, nombre: int) -> str:
         milliers, reste = divmod(nombre, 1000)
