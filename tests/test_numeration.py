@@ -91,3 +91,11 @@ class TestEnLettres:
     ])
     def test_dizaines_et_centaines_de_milliers(self, nombre, attendu):
         assert en_lettres(nombre) == attendu
+
+    
+    @pytest.mark.parametrize("nombre, attendu", [
+        (200000, "deux cent mille"), (900000, "neuf cent mille"),
+        (300200, "trois cent mille deux cents"),
+    ])
+    def test_cent_invariable_devant_mille(self, nombre, attendu):
+        assert en_lettres(nombre) == attendu
