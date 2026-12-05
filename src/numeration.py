@@ -13,6 +13,8 @@ DIZAINES = {
     6: "soixante", 7: "septante", 8: "huitante", 9: "nonante",
 }
 QUATRE_VINGT = "quatre-vingt"
+# Formes « soixante-dix / quatre-vingts / quatre-vingt-dix » : dizaine -> (racine, valeur)
+ALTERNATIVES = {7: ("soixante", 60), 8: (QUATRE_VINGT, 80), 9: (QUATRE_VINGT, 80)}
 MAXIMUM = 999_999
 
 
@@ -28,14 +30,12 @@ class _Epeleur:
     """Épelle un nombre selon les options de formulation choisies."""
 
     def __init__(self, septante: bool, huitante: bool, nonante: bool):
-        # dizaine -> (mot racine, valeur de la racine)
-        self._racines = {dizaine: (mot, dizaine * 10) for dizaine, mot in DIZAINES.items()}
-        if not septante:
-            self._racines[7] = ("soixante", 60)
-        if not huitante:
-            self._racines[8] = (QUATRE_VINGT, 80)
-        if not nonante:
-            self._racines[9] = (QUATRE_VINGT, 80)
+        # dizaine -> (racine, valeur de la racine), selon les options choisies
+        forme_simple = {7: septante, 8: huitante, 9: nonante}
+        self._racines = {
+            dizaine: (mot, dizaine * 10) if forme_simple.get(dizaine, True) else ALTERNATIVES[dizaine]
+            for dizaine, mot in DIZAINES.items()
+        }
 
     def epeler(self, nombre: int) -> str:
         milliers, reste = divmod(nombre, 1000)
