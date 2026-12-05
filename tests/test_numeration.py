@@ -123,3 +123,26 @@ class TestEnLettres:
     ])
     def test_option_quatre_vingts(self, nombre, attendu):
         assert en_lettres(nombre, huitante=False) == attendu
+
+    
+    @pytest.mark.parametrize("nombre, attendu", [
+        (90, "quatre-vingt-dix"), (91, "quatre-vingt-onze"),
+        (97, "quatre-vingt-dix-sept"), (99, "quatre-vingt-dix-neuf"),
+        (90000, "quatre-vingt-dix mille"),
+    ])
+    def test_option_quatre_vingt_dix(self, nombre, attendu):
+        assert en_lettres(nombre, nonante=False) == attendu
+
+    @pytest.mark.parametrize("nombre, attendu", [
+        (71, "soixante-et-onze"), (80, "quatre-vingts"), (91, "quatre-vingt-onze"),
+        (1980, "mille neuf cent quatre-vingts"),
+        (371981, "trois cent soixante-et-onze mille neuf cent quatre-vingt-un"),
+    ])
+    def test_francais_de_france(self, nombre, attendu):
+        assert en_lettres(nombre, septante=False, huitante=False, nonante=False) == attendu
+
+    @pytest.mark.parametrize("nombre, attendu", [
+        (70, "septante"), (80, "quatre-vingts"), (90, "nonante"), (99, "nonante-neuf"),
+    ])
+    def test_francais_de_belgique(self, nombre, attendu):
+        assert en_lettres(nombre, huitante=False) == attendu
