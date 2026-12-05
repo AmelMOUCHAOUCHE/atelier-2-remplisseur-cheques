@@ -15,8 +15,14 @@ def en_lettres(nombre: int) -> str:
     milliers, reste = divmod(nombre, 1000)
     if milliers == 0:
         return _moins_de_mille(reste)
-    mille = "mille" if milliers == 1 else f"{_moins_de_mille(milliers)} mille"
-    return _suivi_de(mille, reste)
+    return _suivi_de(_mille(milliers), reste)
+
+
+def _mille(milliers: int) -> str:
+    """« mille », « deux mille », « cent vingt mille »… : mille est invariable."""
+    if milliers == 1:
+        return "mille"
+    return f"{_moins_de_mille(milliers)} mille"
 
 
 def _moins_de_mille(nombre: int) -> str:
