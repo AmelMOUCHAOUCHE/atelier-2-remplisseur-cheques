@@ -19,7 +19,8 @@ MAXIMUM = 999_999
 
 
 def en_lettres(
-    nombre: int, *, septante: bool = True, huitante: bool = True, nonante: bool = True) -> str:
+    nombre: int, *, septante: bool = True, huitante: bool = True, nonante: bool = True
+) -> str:
     """Retourne l'écriture en toutes lettres de `nombre` (de 0 à MAXIMUM)."""
     if not 0 <= nombre <= MAXIMUM:
         raise ValueError(f"Nombre hors limites (0 à {MAXIMUM}) : {nombre}")
