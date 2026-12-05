@@ -114,3 +114,12 @@ class TestEnLettres:
     ])
     def test_option_soixante_dix(self, nombre, attendu):
         assert en_lettres(nombre, septante=False) == attendu
+
+    
+    @pytest.mark.parametrize("nombre, attendu", [
+        (80, "quatre-vingts"), (81, "quatre-vingt-un"), (85, "quatre-vingt-cinq"),
+        (89, "quatre-vingt-neuf"), (180, "cent quatre-vingts"),
+        (80000, "quatre-vingt mille"), (280000, "deux cent quatre-vingt mille"),
+    ])
+    def test_option_quatre_vingts(self, nombre, attendu):
+        assert en_lettres(nombre, huitante=False) == attendu
