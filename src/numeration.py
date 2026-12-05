@@ -22,15 +22,15 @@ def _mille(milliers: int) -> str:
     """« mille », « deux mille », « cent vingt mille »… : mille est invariable."""
     if milliers == 1:
         return "mille"
-    return f"{_moins_de_mille(milliers)} mille"
+    return f"{_moins_de_mille(milliers, devant_mille=True)} mille"
 
 
-def _moins_de_mille(nombre: int) -> str:
+def _moins_de_mille(nombre: int, devant_mille: bool = False) -> str:
     """Épelle un nombre de 0 à 999."""
     centaines, reste = divmod(nombre, 100)
     if centaines == 0:
         return _moins_de_cent(reste)
-    return _suivi_de(_cent(centaines, pluriel=reste == 0), reste)
+    return _suivi_de(_cent(centaines, pluriel=reste == 0 and not devant_mille), reste)
 
 
 def _suivi_de(tete: str, reste: int) -> str:
