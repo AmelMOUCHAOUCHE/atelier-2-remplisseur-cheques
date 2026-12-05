@@ -105,3 +105,12 @@ class TestEnLettres:
     def test_hors_limites(self, nombre):
         with pytest.raises(ValueError, match="hors limites"):
             en_lettres(nombre)
+
+    
+    @pytest.mark.parametrize("nombre, attendu", [
+        (70, "soixante-dix"), (71, "soixante-et-onze"), (72, "soixante-douze"),
+        (77, "soixante-dix-sept"), (79, "soixante-dix-neuf"),
+        (170, "cent soixante-dix"), (71000, "soixante-et-onze mille"),
+    ])
+    def test_option_soixante_dix(self, nombre, attendu):
+        assert en_lettres(nombre, septante=False) == attendu
